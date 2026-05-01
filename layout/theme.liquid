@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% comment %} <title>
+        {% case template.name %}
+            {% when 'index' %}
+                {{ shop.name }} | Premium Smartphone Accessories
+            {% when 'product' %}
+                {{ product.title }} | {{ shop.name }}
+            {% when 'blog' %}
+                {{ blog.title }} | {{ shop.name }}
+            {% else %}
+                {{ page_title }} | {{ shop.name }}
+        {% endcase %}
+    </title>
+
+    {% if settings.favicon != blank %}
+        <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32, format: 'png' }}">
+    {% endif %} {% endcomment %}
+    {{ content_for_header }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+    {% sections 'header-group' %}
+
+    <main>
+    {{ content_for_layout }}
+    </main>
+
+    {% comment %} {% section 'footer' %} {% endcomment %}
+
+    <script src="{{ 'global.js' | asset_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+    {
+        "name": "Theme Settings",
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "favicon",
+                "label": "Favicon Image",
+                "info": "Upload a square (1:1 ratio) image with transparent background"
+            }
+        ]
+    }
+]

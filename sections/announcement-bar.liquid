@@ -1,0 +1,128 @@
+{%- if section.settings.show_announcement -%}
+
+    {%- style -%}
+        .announcement-bar--{{ section.id }} {
+        background-color: {{ section.settings.bg_color }};
+        color: {{ section.settings.text_color }};
+
+        .announcement-bar__container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: {{ section.settings.padding-y }}rem 20px;
+            min-height: 32px;
+        }
+
+        .announcement-bar__text {
+            margin: 0;
+            text-align: center;
+            font-size: {{ section.settings.font-size }}rem;
+        }
+
+        .announcement-bar__close-button {
+            position: absolute;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s;
+            
+            /* Contrasting color logic */
+            {%- liquid 
+            assign brightness = section.settings.bg_color | color_brightness 
+            if brightness > 128
+                assign close_color = '#000000'
+            else
+                assign close_color = '#ffffff'
+            endif
+            -%}
+            color: {{ close_color }};
+
+            &:hover {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+        }
+    {%- endstyle -%}
+
+    <div class="announcement-bar announcement-bar--{{ section.id }}">
+        <div class="announcement-bar__container">
+        <p class="announcement-bar__text">{{ section.settings.text }}</p>
+        <button 
+            type="button" 
+            class="announcement-bar__close-button" 
+            onclick="this.closest('.announcement-bar').remove()" 
+            aria-label="Close"
+        >
+            &times;
+        </button>
+        </div>
+    </div>
+{%- endif -%}
+
+{% schema %}
+{
+    "name": "Announcement Bar",
+    "settings": [
+        { 
+            "type": "checkbox", 
+            "id": "show_announcement", 
+            "label": "Show Announcement",
+            "default": true
+        },
+        { 
+            "type": "text", 
+            "id": "text", 
+            "label": "Text",
+            "default": "Welcome to our store"
+        },
+        {
+            "type": "range",
+            "id": "font-size",
+            "label": "Text size",
+            "min": 0,
+            "max": 2,
+            "step": 0.1,
+            "unit": "rem",
+            "default": 1
+        },
+        {
+            "type": "range",
+            "id": "padding-y",
+            "label": "Vertical Padding",
+            "min": 0,
+            "max": 2,
+            "step": 0.1,
+            "unit": "rem",
+            "default": 0
+        },
+        { 
+            "type": "color", 
+            "id": "bg_color", 
+            "label": "Background Color",
+            "default": "#223C65"
+        },
+        { 
+            "type": "color", 
+            "id": "text_color", 
+            "label": "Text Color",
+            "default": "#ffffff"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Announcement Bar",
+            "category": "Header",
+            "settings": {
+                "show_announcement": true,
+                "text": "Welcome to our store",
+                "bg_color": "#223C65",
+                "text_color": "#ffffff"
+            }
+        }
+    ]
+}
+{% endschema %}
